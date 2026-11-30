@@ -5,12 +5,13 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows;
+using Instruments;
 
 namespace УП02.Helpers
 {
     public class ProductItem
     {
-        public Products_ Entity { get; set; }
+        public Products Entity { get; set; }
         public string Article {  get; set; }
         public string ProductName {  get; set; }
         public string CategoryName { get; set; }
@@ -43,21 +44,21 @@ namespace УП02.Helpers
             }
         }
 
-        public static ProductItem FromEntity(Products_ p)
+        public static ProductItem FromEntity(Products p)
         {
 
             return new ProductItem
             {
                 Entity = p,
-                Article = p.Article,
-                ProductName = p.Product_Name,
-                CategoryName = p.Categories_.Name,
-                Description = p.Description,
-                ManufacturerName = p.Manufacturers_.Name,
-                SupplierName = p.Suppliers_.Name,
+                Article = p.Articule,
+                ProductName = p.Name,
+                CategoryName = p.Categories.Name,
+                Description = p.Decription,
+                ManufacturerName = p.Manufacturers.Name,
+                SupplierName = p.Suppliers.Name,
                 Price = p.Price,  
                 Unit = p.Unit,
-                StockQuantity = p.StockQuantity,
+                StockQuantity = p.Stock_Quantity,
                 Discount = (int)p.Discount,
                 Photo = ImageHelper.Load(p.PhotoPath)
             };

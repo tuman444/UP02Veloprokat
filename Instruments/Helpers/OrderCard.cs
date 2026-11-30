@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Instruments;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,18 +9,18 @@ namespace УП02.Helpers
 {
     public class OrderCard
     {
-        public Orders_ Entity { get; set; }
+        public Orders Entity { get; set; }
         public string Composition { get; set; }
         public string StatusName { get; set; }
         public string PickupAddress {  get; set; }
         public DateTime? OrderDate { get; set; }
         public DateTime? DeliveryDate { get; set; }
 
-        public static string FormatComposition(IEnumerable<OrderItems_> items,
+        public static string FormatComposition(IEnumerable<OrderItems> items,
             Dictionary<int, string> articlesByProductId)
         {
             return string.Join(", ", items.Select(item =>
-                Lookup(articlesByProductId, item.ProductID) + ", " + item.Quantity));
+                Lookup(articlesByProductId, item.ProductId) + ", " + item.Quantity));
         }
 
         // Безопасный поиск в словаре: вместо исключения возвращает прочерк
