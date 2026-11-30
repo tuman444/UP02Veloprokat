@@ -28,10 +28,10 @@ namespace УП02.Pages
 
         private void LoginButton_Click(object sender, RoutedEventArgs e)
         {
-            string Login = LoginTextBox.Text.Trim();
-            string Password = Passwordbox.Password;
+            string login = LoginTextBox.Text.Trim();
+            string password = Passwordbox.Password;
 
-            if (string.IsNullOrEmpty(Login) || string.IsNullOrEmpty(Password))
+            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
             {
                 MessageBox.Show("Введите логин и пароль", "Ошибка",  MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -39,7 +39,7 @@ namespace УП02.Pages
 
             try
             {
-                Users_ user = Core.DB.Users_.FirstOrDefault(u => u.Login == Login && Password == Password);
+                Users_ user = Core.DB.Users_.FirstOrDefault(u => u.Login == login && password == password);
 
                 if(user == null)
                 {
@@ -49,7 +49,7 @@ namespace УП02.Pages
                 CurrentUser.Login(user);
                 OpenCatalog();
             }
-            catch(Exception ex)
+            catch(Exception)
             {
                 MessageBox.Show("Не удалось подключиться к базе данны" +
                     "Проверьте, что SQL Server запущен", "Ошибка базы данных", 

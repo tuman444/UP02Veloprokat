@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Хранилище VeloprokatModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Хранилище VeloprokatModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Categories$">
           <Key>
             <PropertyRef Name="CategoryID" />
@@ -19,13 +19,10 @@
           <Property Name="ManufacturerID" Type="int" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
         </EntityType>
-        <!--Ошибки, обнаруженные при создании:
-предупреждение 6002: В таблице или представлении "Veloprokat.dbo.OrderItems$" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
         <EntityType Name="OrderItems$">
           <Key>
             <PropertyRef Name="OrderId" />
             <PropertyRef Name="ProductID" />
-            <PropertyRef Name="Quantity" />
           </Key>
           <Property Name="OrderId" Type="int" Nullable="false" />
           <Property Name="ProductID" Type="int" Nullable="false" />
@@ -99,14 +96,9 @@
           <Property Name="version" Type="int" />
           <Property Name="definition" Type="varbinary(max)" />
         </EntityType>
-        <!--Ошибки, обнаруженные при создании:
-предупреждение 6002: В таблице или представлении "Veloprokat.dbo.Users$" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
         <EntityType Name="Users$">
           <Key>
             <PropertyRef Name="UserID" />
-            <PropertyRef Name="RoleID" />
-            <PropertyRef Name="Login" />
-            <PropertyRef Name="Password" />
           </Key>
           <Property Name="UserID" Type="int" Nullable="false" />
           <Property Name="RoleID" Type="int" Nullable="false" />
@@ -200,7 +192,7 @@
         </Association>
         <Association Name="FK_Users$_Orders$">
           <End Role="Orders$" Type="Self.Orders$" Multiplicity="1" />
-          <End Role="Users$" Type="Self.Users$" Multiplicity="*" />
+          <End Role="Users$" Type="Self.Users$" Multiplicity="0..1" />
           <ReferentialConstraint>
             <Principal Role="Orders$">
               <PropertyRef Name="OrderID" />
@@ -225,6 +217,7 @@
         <EntityContainer Name="Хранилище VeloprokatModelContainer">
           <EntitySet Name="Categories$" EntityType="Self.Categories$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Manufacturers$" EntityType="Self.Manufacturers$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OrderItems$" EntityType="Self.OrderItems$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Orders$" EntityType="Self.Orders$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OrderStatuses$" EntityType="Self.OrderStatuses$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PickupPoints$" EntityType="Self.PickupPoints$" Schema="dbo" store:Type="Tables" />
@@ -232,22 +225,7 @@
           <EntitySet Name="Roles$" EntityType="Self.Roles$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Suppliers$" EntityType="Self.Suppliers$" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="OrderItems$" EntityType="Self.OrderItems$" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [OrderItems$].[OrderId] AS [OrderId], 
-    [OrderItems$].[ProductID] AS [ProductID], 
-    [OrderItems$].[Quantity] AS [Quantity]
-    FROM [dbo].[OrderItems$] AS [OrderItems$]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="Users$" EntityType="Self.Users$" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [Users$].[UserID] AS [UserID], 
-    [Users$].[RoleID] AS [RoleID], 
-    [Users$].[Full_Name] AS [Full_Name], 
-    [Users$].[Login] AS [Login], 
-    [Users$].[Password] AS [Password]
-    FROM [dbo].[Users$] AS [Users$]</DefiningQuery>
-          </EntitySet>
+          <EntitySet Name="Users$" EntityType="Self.Users$" Schema="dbo" store:Type="Tables" />
           <AssociationSet Name="FK_OrderItems$_Orders$" Association="Self.FK_OrderItems$_Orders$">
             <End Role="Orders$" EntitySet="Orders$" />
             <End Role="OrderItems$" EntitySet="OrderItems$" />
@@ -285,7 +263,8 @@
             <End Role="Users$" EntitySet="Users$" />
           </AssociationSet>
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="VeloprokatModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -304,6 +283,17 @@
           <Property Name="ManufacturerID" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <NavigationProperty Name="Products_" Relationship="Self.FK_Products__Manufacturers_" FromRole="Manufacturers_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="OrderItems_">
+          <Key>
+            <PropertyRef Name="OrderId" />
+            <PropertyRef Name="ProductID" />
+          </Key>
+          <Property Name="OrderId" Type="Int32" Nullable="false" />
+          <Property Name="ProductID" Type="Int32" Nullable="false" />
+          <Property Name="Quantity" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Orders_" Relationship="Self.FK_OrderItems__Orders_" FromRole="OrderItems_" ToRole="Orders_" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_OrderItems__Products_" FromRole="OrderItems_" ToRole="Products_" />
         </EntityType>
         <EntityType Name="Orders_">
           <Key>
@@ -385,24 +375,9 @@
           <Property Name="version" Type="Int32" />
           <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
         </EntityType>
-        <EntityType Name="OrderItems_">
-          <Key>
-            <PropertyRef Name="OrderId" />
-            <PropertyRef Name="ProductID" />
-            <PropertyRef Name="Quantity" />
-          </Key>
-          <Property Name="OrderId" Type="Int32" Nullable="false" />
-          <Property Name="ProductID" Type="Int32" Nullable="false" />
-          <Property Name="Quantity" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Orders_" Relationship="Self.FK_OrderItems__Orders_" FromRole="OrderItems_" ToRole="Orders_" />
-          <NavigationProperty Name="Products_" Relationship="Self.FK_OrderItems__Products_" FromRole="OrderItems_" ToRole="Products_" />
-        </EntityType>
         <EntityType Name="Users_">
           <Key>
             <PropertyRef Name="UserID" />
-            <PropertyRef Name="RoleID" />
-            <PropertyRef Name="Login" />
-            <PropertyRef Name="Password" />
           </Key>
           <Property Name="UserID" Type="Int32" Nullable="false" />
           <Property Name="RoleID" Type="Int32" Nullable="false" />
@@ -448,6 +423,18 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_OrderItems__Products_">
+          <End Role="Products_" Type="Self.Products_" Multiplicity="1" />
+          <End Role="OrderItems_" Type="Self.OrderItems_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products_">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="OrderItems_">
+              <PropertyRef Name="ProductID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Orders__OrderStatuses_">
           <End Role="OrderStatuses_" Type="Self.OrderStatuses_" Multiplicity="1" />
           <End Role="Orders_" Type="Self.Orders_" Multiplicity="*" />
@@ -474,25 +461,13 @@
         </Association>
         <Association Name="FK_Users__Orders_">
           <End Role="Orders_" Type="Self.Orders_" Multiplicity="1" />
-          <End Role="Users_" Type="Self.Users_" Multiplicity="*" />
+          <End Role="Users_" Type="Self.Users_" Multiplicity="0..1" />
           <ReferentialConstraint>
             <Principal Role="Orders_">
               <PropertyRef Name="OrderID" />
             </Principal>
             <Dependent Role="Users_">
               <PropertyRef Name="UserID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_OrderItems__Products_">
-          <End Role="Products_" Type="Self.Products_" Multiplicity="1" />
-          <End Role="OrderItems_" Type="Self.OrderItems_" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Products_">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="OrderItems_">
-              <PropertyRef Name="ProductID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -520,9 +495,10 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityContainer Name="VeloprokatEntities1" annotation:LazyLoadingEnabled="true">
+        <EntityContainer Name="VeloprokatEntities" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Categories_" EntityType="Self.Categories_" />
           <EntitySet Name="Manufacturers_" EntityType="Self.Manufacturers_" />
+          <EntitySet Name="OrderItems_" EntityType="Self.OrderItems_" />
           <EntitySet Name="Orders_" EntityType="Self.Orders_" />
           <EntitySet Name="OrderStatuses_" EntityType="Self.OrderStatuses_" />
           <EntitySet Name="PickupPoints_" EntityType="Self.PickupPoints_" />
@@ -530,7 +506,6 @@
           <EntitySet Name="Roles_" EntityType="Self.Roles_" />
           <EntitySet Name="Suppliers_" EntityType="Self.Suppliers_" />
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
-          <EntitySet Name="OrderItems_" EntityType="Self.OrderItems_" />
           <EntitySet Name="Users_" EntityType="Self.Users_" />
           <AssociationSet Name="FK_Products__Categories_" Association="Self.FK_Products__Categories_">
             <End Role="Categories_" EntitySet="Categories_" />
@@ -544,6 +519,10 @@
             <End Role="Orders_" EntitySet="Orders_" />
             <End Role="OrderItems_" EntitySet="OrderItems_" />
           </AssociationSet>
+          <AssociationSet Name="FK_OrderItems__Products_" Association="Self.FK_OrderItems__Products_">
+            <End Role="Products_" EntitySet="Products_" />
+            <End Role="OrderItems_" EntitySet="OrderItems_" />
+          </AssociationSet>
           <AssociationSet Name="FK_Orders__OrderStatuses_" Association="Self.FK_Orders__OrderStatuses_">
             <End Role="OrderStatuses_" EntitySet="OrderStatuses_" />
             <End Role="Orders_" EntitySet="Orders_" />
@@ -555,10 +534,6 @@
           <AssociationSet Name="FK_Users__Orders_" Association="Self.FK_Users__Orders_">
             <End Role="Orders_" EntitySet="Orders_" />
             <End Role="Users_" EntitySet="Users_" />
-          </AssociationSet>
-          <AssociationSet Name="FK_OrderItems__Products_" Association="Self.FK_OrderItems__Products_">
-            <End Role="Products_" EntitySet="Products_" />
-            <End Role="OrderItems_" EntitySet="OrderItems_" />
           </AssociationSet>
           <AssociationSet Name="FK_Products__Suppliers_" Association="Self.FK_Products__Suppliers_">
             <End Role="Suppliers_" EntitySet="Suppliers_" />
@@ -574,7 +549,7 @@
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
-        <EntityContainerMapping StorageEntityContainer="Хранилище VeloprokatModelContainer" CdmEntityContainer="VeloprokatEntities1">
+        <EntityContainerMapping StorageEntityContainer="Хранилище VeloprokatModelContainer" CdmEntityContainer="VeloprokatEntities">
           <EntitySetMapping Name="Categories_">
             <EntityTypeMapping TypeName="VeloprokatModel.Categories_">
               <MappingFragment StoreEntitySet="Categories$">
@@ -588,6 +563,15 @@
               <MappingFragment StoreEntitySet="Manufacturers$">
                 <ScalarProperty Name="ManufacturerID" ColumnName="ManufacturerID" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OrderItems_">
+            <EntityTypeMapping TypeName="VeloprokatModel.OrderItems_">
+              <MappingFragment StoreEntitySet="OrderItems$">
+                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
+                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -663,15 +647,6 @@
                 <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
                 <ScalarProperty Name="version" ColumnName="version" />
                 <ScalarProperty Name="definition" ColumnName="definition" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="OrderItems_">
-            <EntityTypeMapping TypeName="VeloprokatModel.OrderItems_">
-              <MappingFragment StoreEntitySet="OrderItems$">
-                <ScalarProperty Name="OrderId" ColumnName="OrderId" />
-                <ScalarProperty Name="ProductID" ColumnName="ProductID" />
-                <ScalarProperty Name="Quantity" ColumnName="Quantity" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

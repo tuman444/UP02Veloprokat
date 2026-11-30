@@ -6,9 +6,60 @@
       xmlns:local="clr-namespace:УП02.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrdersPage">
+       Style="{StaticResource {x:Type Page}}"
+      Title="Заказы">
 
-    <Grid>
-        
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <Button x:Name="AddOrderButton" Content="Добавить заказ" DockPanel.Dock="Right"
+                    Visibility="Collapsed" Click="AddOrderButton_Click"/>
+            <TextBlock Text="Заказы" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"/>
+        </DockPanel>
+
+        <ListBox x:Name="OrdersListBox" Grid.Row="1"
+                 HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 MouseDoubleClick="OrdersListBox_MouseDoubleClick"
+                 d:ItemsSource="{d:SampleData ItemCount=5}">
+            
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="Black" BorderThickness="1" Padding="8" Margin="0,0,0,6">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="200"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Левый блок по макету -->
+                            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1"
+                                    Padding="8" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <TextBlock FontWeight="Bold" TextWrapping="Wrap"
+                                               Text="{Binding Composition, StringFormat=Артикул заказа: {0}}"/>
+                                    <TextBlock Text="{Binding StatusName, StringFormat=Статус заказа: {0}}"/>
+                                    <TextBlock TextWrapping="Wrap"
+                                               Text="{Binding PickupAddress, StringFormat=Адрес пункта выдачи: {0}}"/>
+                                    <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа: {0:dd.MM.yyyy}'}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Правый блок: дата доставки -->
+                            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1">
+                                <TextBlock Text="{Binding DeliveryDate, StringFormat='Дата доставки: {0:dd.MM.yyyy}'}"
+                                           TextAlignment="Center" TextWrapping="Wrap"
+                                           FontWeight="Bold" FontSize="16"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
     </Grid>
 </Page>

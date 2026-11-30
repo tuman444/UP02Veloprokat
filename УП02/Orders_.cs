@@ -18,7 +18,6 @@ namespace УП02
         public Orders_()
         {
             this.OrderItems_ = new HashSet<OrderItems_>();
-            this.Users_ = new HashSet<Users_>();
         }
     
         public int OrderID { get; set; }
@@ -33,7 +32,6 @@ namespace УП02
         public virtual ICollection<OrderItems_> OrderItems_ { get; set; }
         public virtual OrderStatuses_ OrderStatuses_ { get; set; }
         public virtual PickupPoints_ PickupPoints_ { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Users_> Users_ { get; set; }
+        public virtual Users_ Users_ { get; set; }
     }
 }

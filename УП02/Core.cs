@@ -8,15 +8,15 @@ namespace УП02
 {
     public class Core
     {
-        private static VeloprokatEntities1 _db;
+        private static VeloprokatEntities _db;
 
-        public static VeloprokatEntities1 DB => GetContext();
+        public static VeloprokatEntities  DB => GetContext();
 
-        public static VeloprokatEntities1 GetContext()
+        public static VeloprokatEntities GetContext()
         {
             if (_db == null)
             {
-                _db = new VeloprokatEntities1();
+                _db = new VeloprokatEntities();
             }
             return _db;
         }

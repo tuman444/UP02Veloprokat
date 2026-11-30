@@ -13,10 +13,10 @@ namespace УП02
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class VeloprokatEntities1 : DbContext
+    public partial class VeloprokatEntities : DbContext
     {
-        public VeloprokatEntities1()
-            : base("name=VeloprokatEntities1")
+        public VeloprokatEntities()
+            : base("name=VeloprokatEntities")
         {
         }
     
@@ -27,6 +27,7 @@ namespace УП02
     
         public virtual DbSet<Categories_> Categories_ { get; set; }
         public virtual DbSet<Manufacturers_> Manufacturers_ { get; set; }
+        public virtual DbSet<OrderItems_> OrderItems_ { get; set; }
         public virtual DbSet<Orders_> Orders_ { get; set; }
         public virtual DbSet<OrderStatuses_> OrderStatuses_ { get; set; }
         public virtual DbSet<PickupPoints_> PickupPoints_ { get; set; }
@@ -34,7 +35,6 @@ namespace УП02
         public virtual DbSet<Roles_> Roles_ { get; set; }
         public virtual DbSet<Suppliers_> Suppliers_ { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public virtual DbSet<OrderItems_> OrderItems_ { get; set; }
         public virtual DbSet<Users_> Users_ { get; set; }
     }
 }
