@@ -1,0 +1,74 @@
+﻿<Window x:Class="Instruments.Dialogs.OrderEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Instruments.Dialogs"
+        mc:Ignorable="d"
+            Icon="/Resources/icon.ico"
+    WindowStartupLocation="CenterOwner"
+    Title="Заказ" Width="520" Height="620"
+    ResizeMode="NoResize">
+    <Window.Resources>
+        <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Артикул заказа (Состав)" Style="{StaticResource FieldLabelStyle}"/>
+                    <TextBox x:Name="ArticleTextBox" Height="60" AcceptsReturn="False" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                    <TextBlock Text="Формат: артикул, количество, артикул, количество. Например: А112Т4, 2, G843H5, 2"
+                           FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Статус заказа" Style="{StaticResource FieldLabelStyle}"/>
+                    <ComboBox x:Name="StatusComboBox"
+                          DisplayMemberPath="StatusName" SelectedValuePath="StatusId"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Адрес пункта выдачи" Style="{StaticResource FieldLabelStyle}"/>
+                    <ComboBox x:Name="PickupComboBox"
+                          DisplayMemberPath="Address" SelectedValuePath="id"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Клиент" Style="{StaticResource FieldLabelStyle}"/>
+                    <ComboBox x:Name="ClientComboBox"
+                          DisplayMemberPath="Full_Name" SelectedValuePath="UserID"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Дата заказа" Style="{StaticResource FieldLabelStyle}"/>
+                    <DatePicker x:Name="OrderDatePicker"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Дата выдачи" Style="{StaticResource FieldLabelStyle}"/>
+                    <DatePicker x:Name="DeliveryDatePicker"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="1" Margin="0,12,0,0">
+            <Button x:Name="DeleteButton" Content="Удалить заказ" DockPanel.Dock="Left"
+                Style="{StaticResource SecondaryButtonStyle}" Click="DeleteButton_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" IsCancel="True" Margin="0,0,10,0"
+                    Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button Content="Сохранить" IsDefault="True" Click="SaveButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>

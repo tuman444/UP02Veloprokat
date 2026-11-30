@@ -168,7 +168,7 @@ namespace Instruments.Pages
 
         private void OpenProductEditor(ProductItem product)
         {
-            var window = new Dialogs.ProductEditPage(product?.Entity);
+            var window = new Dialogs.ProductEditWindow(product?.Entity);
             window.Owner = Window.GetWindow(this);
 
             if (window.ShowDialog() == true)
