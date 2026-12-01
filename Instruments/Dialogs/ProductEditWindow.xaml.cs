@@ -135,10 +135,10 @@ namespace Instruments.Dialogs
                 }
                 _product.Articule = ArticleTextBox.Text.Trim();
                 _product.Name = ProductNameTextBox.Text.Trim();
-                _product.Id = (int)CategoryComboBox.SelectedValue;
+                _product.Categories = (Categories)CategoryComboBox.SelectedItem;
                 _product.Decription = DescriptionTextBox.Text.Trim();
-                _product.Id = (int)ManufacturerComboBox.SelectedValue;
-                _product.Id = (int)SupplierComboBox.SelectedValue;
+                _product.Manufacturers = (Manufacturers)ManufacturerComboBox.SelectedItem;
+                _product.Suppliers = (Suppliers)SupplierComboBox.SelectedItem;
                 _product.Price = price;
                 _product.Unit = UnitTextBox.Text.Trim();
                 _product.Stock_Quantity = quantity;

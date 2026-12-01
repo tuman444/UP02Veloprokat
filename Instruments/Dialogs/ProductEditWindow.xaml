@@ -58,7 +58,7 @@
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Категория"/>
                     <ComboBox x:Name="CategoryComboBox"
-                          DisplayMemberPath="Name" SelectedValuePath="CategoryID"/>
+                          DisplayMemberPath="Name" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,0,10">
@@ -70,13 +70,13 @@
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Производитель"/>
                     <ComboBox x:Name="ManufacturerComboBox"
-                          DisplayMemberPath="Name" SelectedValuePath="ManufacturerID"/>
+                          DisplayMemberPath="Name" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Поставщик"/>
                     <ComboBox x:Name="SupplierComboBox"
-                          DisplayMemberPath="Name" SelectedValuePath="SupplierID"/>
+                          DisplayMemberPath="Name" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <UniformGrid Columns="2">
