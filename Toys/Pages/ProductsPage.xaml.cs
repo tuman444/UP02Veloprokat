@@ -12,6 +12,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Toys.Helpers;
+using УП02.Helpers;
 
 namespace Toys.Pages
 {
