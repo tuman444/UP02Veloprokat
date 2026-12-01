@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Toys"
         mc:Ignorable="d"
-            Icon="/Resources/icon.ico"
+        Icon="/Resources/icon.ico"
     Title="Магазин инструментов" Height="650" Width="1000"
     WindowStartupLocation="CenterScreen">
     <Grid>
