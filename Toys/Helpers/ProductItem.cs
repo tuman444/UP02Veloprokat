@@ -1,35 +1,35 @@
-﻿using System;
+﻿using Instruments.Helpers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Media;
 using System.Windows;
-using Instruments;
-using Instruments.Helpers;
-using Toys;
+using System.Windows.Media;
 
-namespace УП02.Helpers
+namespace Toys.Helpers
 {
     public class ProductItem
     {
         public Products Entity { get; set; }
-        public string Article {  get; set; }
-        public string ProductName {  get; set; }
+        public string Article { get; set; }
+        public string ProductName { get; set; }
         public string CategoryName { get; set; }
         public string Description { get; set; }
         public string ManufacturerName { get; set; }
         public string SupplierName { get; set; }
         public decimal Price { get; set; }
-        public string Unit {  get; set; }
+        public string Unit { get; set; }
         public int StockQuantity { get; set; }
         public int Discount { get; set; }
         public ImageSource Photo { get; set; }
 
         public bool HasDiscount => Discount > 0;
         public decimal FinalPrice => Price - Price * Discount / 100;
+        private const int BigDiscountThreshold = 17;
 
-        public Brush RowForeground => (StockQuantity > 0 && Discount > 15) ? Brushes.White : Brushes.Black;
+
+        public Brush RowForeground => (StockQuantity > 0 && Discount > 17) ? Brushes.White : Brushes.Black;
         public Brush RowBackground
         {
             get
@@ -38,7 +38,7 @@ namespace УП02.Helpers
                 {
                     return (Brush)Application.Current.FindResource("OutOfStockBrush");
                 }
-                if(Discount > 12)
+                if (Discount > BigDiscountThreshold)
                 {
                     return (Brush)Application.Current.FindResource("BigDiscountBrush");
                 }
@@ -58,7 +58,7 @@ namespace УП02.Helpers
                 Description = p.Description,
                 ManufacturerName = p.Manufacturers.Name,
                 SupplierName = p.Suppliers.Name,
-                Price = p.Price,  
+                Price = p.Price,
                 Unit = p.Unit,
                 StockQuantity = p.Stock_Quantity,
                 Discount = (int)p.Discount,

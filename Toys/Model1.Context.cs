@@ -27,6 +27,7 @@ namespace Toys
     
         public virtual DbSet<Categories> Categories { get; set; }
         public virtual DbSet<Manufacturers> Manufacturers { get; set; }
+        public virtual DbSet<OrderItems> OrderItems { get; set; }
         public virtual DbSet<Orders> Orders { get; set; }
         public virtual DbSet<OrderStatuses> OrderStatuses { get; set; }
         public virtual DbSet<PickupPoints> PickupPoints { get; set; }
@@ -35,6 +36,5 @@ namespace Toys
         public virtual DbSet<Suppliers> Suppliers { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Users> Users { get; set; }
-        public virtual DbSet<OrderItems> OrderItems { get; set; }
     }
 }

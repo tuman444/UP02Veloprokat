@@ -1,0 +1,116 @@
+﻿<Window x:Class="Toys.Dialogs.ProductEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Toys.Dialogs"
+        mc:Ignorable="d"
+        Title="ProductEditPage" 
+        Icon="/Resources/icon.ico"
+        Width="780" Height="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,0,0,3"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,16,0">
+            <Border BorderBrush="{StaticResource SecondaryBackgroundBrush}"
+            BorderThickness="2" Width="260" Height="180">
+                <Image x:Name="PhotoImage" Stretch="Uniform"/>
+            </Border>
+            <Button Content="Выбрать фото" Margin="0,10,0,0" Click="ChoosePhotoButton_Click"/>
+            <TextBlock Text="Фото будет уменьшено до 300×200 пикселей"
+               TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="0" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,10,0">
+
+                <StackPanel x:Name="IdPanel" Margin="0,0,0,10">
+                    <TextBlock Text="ID"/>
+                    <TextBox x:Name="IdTextBox" IsReadOnly="True"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Артикул"/>
+                    <TextBox x:Name="ArticleTextBox"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Наименование товара"/>
+                    <TextBox x:Name="ProductNameTextBox"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Категория"/>
+                    <ComboBox x:Name="CategoryComboBox"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Описание"/>
+                    <TextBox x:Name="DescriptionTextBox" Height="70" AcceptsReturn="True"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Производитель"/>
+                    <ComboBox x:Name="ManufacturerComboBox"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,0,10">
+                    <TextBlock Text="Поставщик"/>
+                    <ComboBox x:Name="SupplierComboBox"
+                      DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                </StackPanel>
+
+                <UniformGrid Columns="2">
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="Цена"/>
+                        <TextBox x:Name="PriceTextBox"
+                         PreviewTextInput="PriceTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Единица измерения"/>
+                        <TextBox x:Name="UnitTextBox"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,10,10">
+                        <TextBlock Text="Количество на складе"/>
+                        <TextBox x:Name="QuantityTextBox"
+                         PreviewTextInput="IntegerTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Действующая скидка, %"/>
+                        <TextBox x:Name="DiscountTextBox"
+                         PreviewTextInput="IntegerTextBox_PreviewTextInput"/>
+                    </StackPanel>
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,12,0,0">
+            <Button x:Name="DeleteButton" Content="Удалить товар" DockPanel.Dock="Left"
+            Style="{StaticResource SecondaryButtonStyle}" Click="DeleteButton_Click"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" IsCancel="True" Margin="0,0,10,0"
+                Style="{StaticResource SecondaryButtonStyle}"/>
+                <Button Content="Сохранить" IsDefault="True" Click="SaveButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
