@@ -1,0 +1,31 @@
+﻿<Page x:Class="Toys.Pages.AuthPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Toys.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+        Title="Авторизация">
+
+    <Grid>
+        <Border Width="340" VerticalAlignment="Center" HorizontalAlignment="Center" 
+    BorderBrush="{StaticResource SecondaryBackgroundBrush}" BorderThickness="10" 
+    CornerRadius="8" Padding="25">
+            <StackPanel>
+                <TextBlock Text="Вход в систему" FontSize="22" FontWeight="Bold"
+               HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <TextBlock Text="Логин" Margin="0,0,0,3"/>
+                <TextBox x:Name="LoginTextBox" Margin="0,0,0,12"/>
+
+                <TextBlock Text="Пароль" Margin="0,0,0,3"/>
+                <PasswordBox x:Name="Passwordbox" Margin="0,0,0,20"/>
+
+                <Button Content="Войти" IsDefault="True" Click="LoginButton_Click" Margin="0,0,0,8"/>
+                <Button Content="Войти как гость" Style="{StaticResource SecondaryButtonStyle}" 
+            Click="GuestButton_Click" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

@@ -28,7 +28,7 @@ namespace Toys
 
             MainFrame.Navigated += MainFrame_Navigated;
 
-            MainFrame.Navigate(new Pages.AuthPage());
+            MainFrame.Navigate(new );
         }
 
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
