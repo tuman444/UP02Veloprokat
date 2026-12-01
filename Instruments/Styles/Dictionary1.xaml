@@ -9,27 +9,34 @@
 
     <FontFamily x:Key="MainFont">Calibri</FontFamily>
 
-    <Style TargetType="Window">
+    <Style TargetType="{x:Type Window}">
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     </Style>
 
-    <Style TargetType="Page">
+    <Style TargetType="{x:Type Page}">
         <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="Background" Value="{StaticResource BackgroundBrush}"/>
     </Style>
 
-    <Style TargetType="TextBox">
+    <Style TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
+    </Style>
+
+    <Style TargetType="{x:Type TextBox}">
+        <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="Padding" Value="4"/>
         <Setter Property="FontSize" Value="14"/>
     </Style>
 
-    <Style TargetType="PasswordBox">
+    <Style TargetType="{x:Type PasswordBox}">
+        <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="Padding" Value="4"/>
         <Setter Property="FontSize" Value="14"/>
     </Style>
 
-    <Style TargetType="Button">
+    <Style TargetType="{x:Type Button}">
+        <Setter Property="FontFamily" Value="{StaticResource MainFont}"/>
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="FontSize" Value="14"/>
