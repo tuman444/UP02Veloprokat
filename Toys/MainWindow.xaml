@@ -5,8 +5,34 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Toys"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+            Icon="/Resources/icon.ico"
+    Title="Магазин инструментов" Height="650" Width="1000"
+    WindowStartupLocation="CenterScreen">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.Column="0" Source="/Resources/icon.ico" Height="40" Stretch="Uniform" Margin="10,5"/>
+
+            <Button x:Name="BackButton" Grid.Column="1" Content="Назад" Margin="5" 
+        Visibility="Collapsed" Click="BackButton_Click"/>
+
+            <TextBlock x:Name="UserNameText" Grid.Column="3" Foreground="White" FontSize="14" 
+           FontWeight="Bold" VerticalAlignment="Center" Margin="10,0"/>
+
+            <Button x:Name="LogoutButton" Grid.Column="4" Content="Выход" Margin="5,5,10,5" 
+        Visibility="Collapsed" Click="LogoutButton_Click"/>
+        </Grid>
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Grid.Row="1"/>
     </Grid>
 </Window>
