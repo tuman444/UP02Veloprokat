@@ -33,7 +33,7 @@ namespace Instruments.Dialogs
 
             StatusComboBox.ItemsSource = Core.DB.OrderStatuses.ToList();
             PickupComboBox.ItemsSource = Core.DB.PickupPoints.ToList();
-            ClientComboBox.ItemsSource = Core.DB.Users.Where(u => u.Id == ClientRoleId).ToList();
+            ClientComboBox.ItemsSource = Core.DB.Users.Where(u => u.RoleId == ClientRoleId).ToList();
 
             if (_isNew)
             {

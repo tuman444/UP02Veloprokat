@@ -34,19 +34,19 @@
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Статус заказа" Style="{StaticResource FieldLabelStyle}"/>
                     <ComboBox x:Name="StatusComboBox"
-                          DisplayMemberPath="StatusName" SelectedValuePath="StatusId"/>
+                          DisplayMemberPath="StatusName" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Адрес пункта выдачи" Style="{StaticResource FieldLabelStyle}"/>
                     <ComboBox x:Name="PickupComboBox"
-                          DisplayMemberPath="Address" SelectedValuePath="id"/>
+                          DisplayMemberPath="Address" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,0,10">
                     <TextBlock Text="Клиент" Style="{StaticResource FieldLabelStyle}"/>
                     <ComboBox x:Name="ClientComboBox"
-                          DisplayMemberPath="Full_Name" SelectedValuePath="UserID"/>
+                          DisplayMemberPath="Full_Name" SelectedValuePath="Id"/>
                 </StackPanel>
 
                 <StackPanel Margin="0,0,0,10">
