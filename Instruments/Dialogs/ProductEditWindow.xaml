@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Instruments.Dialogs"
         mc:Ignorable="d"
-            Title="ProductEditPage" 
-    Icon="/Resources/icon.ico"
-    Width="780" Height="620"
-    WindowStartupLocation="CenterOwner"
-    ResizeMode="NoResize">
+        Title="ProductEditPage" 
+        Icon="/Resources/icon.ico"
+        Width="780" Height="620"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
 
     <Window.Resources>
         <Style TargetType="TextBlock">

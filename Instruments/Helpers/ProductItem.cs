@@ -37,7 +37,7 @@ namespace УП02.Helpers
                 {
                     return (Brush)Application.Current.FindResource("OutOfStockBrush");
                 }
-                if(Discount > 12)
+                if(Discount > 15)
                 {
                     return (Brush)Application.Current.FindResource("BigDiscountBrush");
                 }

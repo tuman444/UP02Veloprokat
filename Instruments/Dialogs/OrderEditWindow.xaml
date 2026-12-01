@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Instruments.Dialogs"
         mc:Ignorable="d"
-            Icon="/Resources/icon.ico"
-    WindowStartupLocation="CenterOwner"
-    Title="Заказ" Width="520" Height="620"
-    ResizeMode="NoResize">
+        Icon="/Resources/icon.ico"
+        WindowStartupLocation="CenterOwner"
+        Title="Заказ" Width="520" Height="620"
+        ResizeMode="NoResize">
     <Window.Resources>
         <Style x:Key="FieldLabelStyle" TargetType="TextBlock">
             <Setter Property="Margin" Value="0,0,0,5"/>
